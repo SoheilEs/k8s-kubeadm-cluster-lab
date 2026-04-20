@@ -1,0 +1,2 @@
+- name: Apply Calico network plugin
+  command: kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml

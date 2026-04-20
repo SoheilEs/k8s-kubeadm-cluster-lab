@@ -1,0 +1,19 @@
+- name: Kubernetes Prerequisites
+  hosts: kubernetes
+  become: true
+  roles:
+    - common
+    - containerd
+    - kubeadm
+
+- name: Initialize Master Node
+  hosts: master
+  become: true
+  tasks:
+    - name: Initialize Kubernetes cluster
+      command: kubeadm init --pod-network-cidr=192.168.0.0/16
+
+    - name: Setup kubeconfig
+      shell: |
+        mkdir -p $HOME/.kube
+        cp /etc/kubernetes/admin.conf $HOME/.kube/config
